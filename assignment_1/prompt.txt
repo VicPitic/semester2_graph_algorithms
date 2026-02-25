@@ -1,0 +1,65 @@
+Implement an abstract data type Graph. Notes:
+ The language used for implementation is Python 3.
+ The graph must be a simple directed graph, meaning there are no self
+loops or multiple edges with the same endpoints and you have to
+consider orientations of the edges between the vertices.
+ Vertices are specified as custom labels (i.e. you should be able to give the
+vertices the names you want, a, b, 1, 2, etc.)
+ Edges are specified by a the pair of their endpoints (i.e. a pair formed by
+the initial_vertex and the terminal_vertex – e.g. (1,2), (a,j), (j,a) etc.).
+ You are allowed to use, from existing libraries, data structures such as
+lists, maps, sets etc. However, you are not allowed to use alreadyimplemented graphs.
+You have use one of the following implementations for the graph – assigned to
+you in the table of assignments: 
+:
+1. Adjacency matrix
+2. List of neighbors
+3. Double list of neighbors
+4. Set of neighbors
+5. Double Set of neighbors
+Implement the following operations:
+For every operation write the time complexity of the operation as a
+comment.
+- init – creates a new empty graph (no vertices or edges)
+- add_vertex – adds a new vertex to the graph. Raises exception if the
+vertex already exists.
+- add_edge – adds a new edge to the graph, between 2 existing vertices. If
+the vertices given do not exist it raises an error. If the edge already exists
+it does nothing (it is a simple graph, not a multigraph). Note: this is a
+directed graph so the edges have an orientation. E.g. an edge from
+vertex 1 to vertex 2 is different from an edge from vertex 2 to vertex 1.
+- remove_edge – removes the given edge given by a pair <initial vertex,
+terminal vertex>. If the edge does not exist it does nothing.
+- remove_vertex – removes a given vertex from the graph, also removing
+all edges (both inbound and outbound) related to that vertex from the
+graph. Raises error if the vertex is incorrect (does not exist).
+- get_v – returns the number of vertices.
+- get_e – returns the number of edges.
+- is_edge – given 2 vertices check if there is an edge between the 2
+vertices (returns True or False if the edge exists or not). If directed
+graph, consider the orientation of the edge (if there is an edge from the
+first vertex to the second vertex).
+- neighbors – given a vertex of the graph return a list or tuple contain all
+the vertices that can be reached from the given vertex (i.e. all t vertices
+such that a <given_vertex, t> edge exists). IMPORTANT: if the returned
+list is modified in any way the graph should NOT be modified (i.e. make
+sure you return copies/new objects). Raise an error if the vertex is not in
+the graph.
+- Bonus: inbound_neighbors – similar to neighbors but returns the
+vertices for which the given vertex is a neighbor (i.e. all i vertices such
+that a <i, given_vertex> edge exists) (0.5p)
+- get_vertices – returns a list of all vertices of the graph.
+- get_edges – that returns a list of all the edges existing in the graph.
+- __str__ – prints the graph in the following way: first on one line prints
+“weighted undirected”, then prints all edges (in any order) on a new
+line, printing inital_vertex terminal_vertex. If there is a node that has no
+neighbors, print just the node
+for example you can print something like:
+directed unweighted
+1 2
+2 1
+3 4
+4 5
+5 2
+7
+8
